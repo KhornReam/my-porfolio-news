@@ -9,6 +9,7 @@
   color: white;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -566,6 +567,28 @@ body.light-mode .detail-value {
 
 body.light-mode .personal-profile-glow {
   background: radial-gradient(circle, rgba(244, 63, 94, 0.15) 0%, rgba(11, 139, 255, 0.1) 40%, transparent 70%);
+}
+
+.deferred-map-shell {
+  min-width: 0;
+  min-height: 460px;
+  height: 100%;
+}
+
+.map-loading-placeholder {
+  min-height: inherit;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(56, 189, 248, 0.15), transparent 45%),
+    linear-gradient(145deg, #0b1727, #101b2c);
+}
+
+@media (max-width: 960px) {
+  .deferred-map-shell { min-height: 340px; height: 340px; }
+}
+
+@media (max-width: 540px) {
+  .deferred-map-shell { min-height: 280px; height: 280px; }
 }
 
 /* ========================================================

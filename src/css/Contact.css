@@ -6,23 +6,15 @@
   color: white;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
-.contact-video,
 .contact-video-overlay,
 .contact-grid-overlay {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.contact-video {
-  object-fit: cover;
-  object-position: center;
-  opacity: 0.13;
-  filter: saturate(0.7) contrast(1.08);
-  z-index: 0;
 }
 
 .contact-video-overlay {
@@ -1598,11 +1590,6 @@ body.light-mode .contact-section {
   background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 50%, #f6f8fb 100%);
 }
 
-body.light-mode .contact-video {
-  opacity: 0.07;
-  filter: saturate(0.5) contrast(0.9);
-}
-
 body.light-mode .contact-video-overlay {
   background: linear-gradient(180deg, rgba(246, 248, 251, 0.78), rgba(255, 255, 255, 0.88) 48%, rgba(246, 248, 251, 0.97));
 }
@@ -1921,9 +1908,6 @@ body.light-mode .input-glow-wrapper input::placeholder {
     transition: none;
   }
 
-  .contact-video {
-    display: none;
-  }
 }
 
 /* Clean, balanced contact layout */
@@ -1933,11 +1917,6 @@ body.light-mode .input-glow-wrapper input::placeholder {
     radial-gradient(ellipse at 8% 12%, rgba(59, 130, 246, 0.12), transparent 34%),
     radial-gradient(ellipse at 88% 72%, rgba(99, 102, 241, 0.1), transparent 32%),
     linear-gradient(155deg, #07111f 0%, #0a1424 52%, #0d1728 100%);
-}
-
-.contact-video {
-  opacity: 0.06;
-  filter: saturate(0.55) contrast(1.03);
 }
 
 .contact-video-overlay {
@@ -2112,10 +2091,6 @@ body.light-mode .contact-section {
   background:
     radial-gradient(ellipse at 8% 12%, rgba(59, 130, 246, 0.08), transparent 34%),
     linear-gradient(155deg, #f3f7fd 0%, #ffffff 58%, #f5f8fd 100%);
-}
-
-body.light-mode .contact-video {
-  opacity: 0.035;
 }
 
 body.light-mode .info-card {

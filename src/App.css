@@ -75,6 +75,196 @@ body.light-mode {
   min-height: 100vh;
 }
 
+/* Shared low-contrast 3D wireframe across the full portfolio. */
+:root {
+  --page-depth-grid: rgba(79, 190, 255, 0.075);
+  --page-depth-ring: rgba(115, 151, 255, 0.11);
+  --surface-border: rgba(148, 163, 184, 0.14);
+  --surface-shadow: 0 18px 50px rgba(2, 8, 23, 0.2);
+}
+
+body.light-mode {
+  --page-depth-grid: rgba(37, 99, 235, 0.075);
+  --page-depth-ring: rgba(79, 70, 229, 0.09);
+  --surface-border: rgba(15, 23, 42, 0.09);
+  --surface-shadow: 0 18px 48px rgba(37, 99, 235, 0.09);
+}
+
+/* Consistent spacing, type scale, and surfaces from About through Contact. */
+.exp-section,
+.projects,
+.contact-section {
+  padding-block: clamp(76px, 8vw, 104px);
+}
+
+.about-section .about-header,
+.exp-section .exp-header,
+.projects .projects-header,
+.contact-section .contact-header {
+  width: min(100%, 760px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.about-section .section-heading,
+.exp-section .section-title,
+.projects .section-title,
+.contact-section .section-title {
+  font-size: clamp(2.25rem, 4.5vw, 3.45rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.about-section .section-subheading,
+.exp-section .section-subtitle,
+.projects .section-subtitle,
+.contact-section .section-subtitle {
+  max-width: 640px;
+  margin-inline: auto;
+  font-size: 1rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.project-card,
+.exp-item,
+.personal-info-container,
+.location-card,
+.info-card,
+.contact-form,
+.footer-col-inner {
+  border-color: var(--surface-border);
+  box-shadow: var(--surface-shadow);
+}
+
+.project-card,
+.exp-item,
+.info-card,
+.contact-form,
+.footer-col-inner {
+  border-radius: 22px;
+}
+
+.install-app-button {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 12px 34px rgba(2, 132, 199, 0.32), inset 0 1px rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body.light-mode .install-app-button {
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.2), inset 0 1px rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 640px) {
+  .exp-section,
+  .projects,
+  .contact-section { padding-block: 68px; }
+
+  .about-section .section-heading,
+  .exp-section .section-title,
+  .projects .section-title,
+  .contact-section .section-title {
+    font-size: clamp(2rem, 9vw, 2.65rem);
+  }
+
+  .install-app-button {
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    min-height: 44px;
+    padding-inline: 15px;
+    font-size: 0.84rem;
+  }
+}
+
+.about-section,
+.exp-section,
+.projects,
+.contact-section,
+.footer {
+  isolation: isolate;
+}
+
+.about-section::before,
+.exp-section::before,
+.projects::before,
+.contact-section::before,
+.footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 128%;
+  height: 66%;
+  left: -14%;
+  bottom: -34%;
+  transform: perspective(900px) rotateX(58deg);
+  transform-origin: center bottom;
+  background-image:
+    linear-gradient(var(--page-depth-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--page-depth-grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 70%, transparent);
+  opacity: 0.7;
+  translate: var(--depth-pointer-x, 0px) calc(var(--depth-pointer-y, 0px) + var(--depth-scroll-y, 0px));
+  transition: translate 240ms ease-out;
+  animation: pageDepthFloat 18s ease-in-out infinite alternate;
+}
+
+.about-section::after,
+.exp-section::after,
+.projects::after,
+.contact-section::after,
+.footer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 30% at 80% 32%, transparent 91%, var(--page-depth-ring) 92%, transparent 93%),
+    radial-gradient(ellipse 23% 20% at 80% 32%, transparent 91%, var(--page-depth-grid) 92%, transparent 93%),
+    radial-gradient(ellipse at 80% 32%, rgba(56, 189, 248, 0.07), transparent 38%);
+  opacity: 0.8;
+  translate: var(--depth-pointer-x, 0px) calc(var(--depth-pointer-y, 0px) + var(--depth-scroll-y, 0px));
+  transition: translate 320ms ease-out;
+}
+
+.exp-section::before { animation-delay: -6s; }
+.projects::before { animation-delay: -11s; }
+.contact-section::before { animation-delay: -3s; }
+.footer::before { animation-delay: -8s; }
+
+@keyframes pageDepthFloat {
+  from { transform: perspective(900px) rotateX(58deg) translateY(0); }
+  to { transform: perspective(900px) rotateX(58deg) translateY(-10px); }
+}
+
+@media (max-width: 700px) {
+  .about-section::before,
+  .exp-section::before,
+  .projects::before,
+  .contact-section::before,
+  .footer::before { opacity: 0.35; background-size: 88px 88px; }
+
+  .about-section::after,
+  .exp-section::after,
+  .projects::after,
+  .contact-section::after,
+  .footer::after { opacity: 0.42; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-section::before,
+  .exp-section::before,
+  .projects::before,
+  .contact-section::before,
+  .footer::before { animation: none; }
+}
+
 #root > *:first-child:not(.navbar) {
   padding-top: 60px;
 }

@@ -18,19 +18,58 @@ import {
 } from "react-icons/fa";
 import { SiTypescript, SiLaravel } from "react-icons/si";
 import profile from "../assets/ream1.png";
-import heroVideo from "../assets/262696.mp4";
 import cvFile from "../assets/Deep Purple Professional College Student CV Resume.pdf";
 import "../css/Headers.css";
 import { useLanguage } from "../contexts/LanguageContext";
 
+const splitGraphemes = (value, locale) => {
+  if (typeof Intl.Segmenter === "function") {
+    return Array.from(new Intl.Segmenter(locale, { granularity: "grapheme" }).segment(value), ({ segment }) => segment);
+  }
+  return Array.from(value);
+};
+
 function Headers() {
   const { t, lang } = useLanguage();
   const roles = useMemo(() => t.hero.roles || [], [t.hero.roles]);
+  const firstName = useMemo(() => splitGraphemes(t.hero.nameFirst, lang), [t.hero.nameFirst, lang]);
+  const lastName = useMemo(() => splitGraphemes(t.hero.nameLast, lang), [t.hero.nameLast, lang]);
 
   const [displayText, setDisplayText] = useState("");
+  const [typedNameLength, setTypedNameLength] = useState(0);
+  const [isDeletingName, setIsDeletingName] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const fullNameLength = firstName.length + lastName.length;
+
+  useEffect(() => {
+    setTypedNameLength(0);
+    setIsDeletingName(false);
+  }, [t.hero.nameFirst, t.hero.nameLast]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTypedNameLength(fullNameLength);
+      setIsDeletingName(false);
+      return;
+    }
+
+    let timer;
+    if (!isDeletingName) {
+      if (typedNameLength < fullNameLength) {
+        timer = setTimeout(() => setTypedNameLength((length) => length + 1), 100);
+      } else {
+        timer = setTimeout(() => setIsDeletingName(true), 2200);
+      }
+    } else if (typedNameLength > 0) {
+      timer = setTimeout(() => setTypedNameLength((length) => length - 1), 40);
+    } else {
+      timer = setTimeout(() => setIsDeletingName(false), 300);
+    }
+
+    return () => clearTimeout(timer);
+  }, [fullNameLength, isDeletingName, typedNameLength]);
 
   const handleCopyEmail = () => {
     if (navigator?.clipboard?.writeText) {
@@ -70,21 +109,16 @@ function Headers() {
 
   return (
     <header className="hero" id="home">
-      {/* Background Video */}
-      <video
-        className="hero-video"
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-      >
-        <source src={heroVideo} type="video/mp4" />
-      </video>
-
       {/* Modern Multi-Layer Gradient Overlays */}
       <div className="hero-video-overlay" aria-hidden="true"></div>
       <div className="hero-grid-overlay" aria-hidden="true"></div>
+      <div className="hero-depth-scene" aria-hidden="true">
+        <div className="depth-plane"></div>
+        <div className="depth-orbit depth-orbit-one"><span></span></div>
+        <div className="depth-orbit depth-orbit-two"><span></span></div>
+        <div className="depth-glass-cube"></div>
+        <div className="depth-light-beam"></div>
+      </div>
       <div className="hero-ambient-glow glow-cyan" aria-hidden="true"></div>
       <div className="hero-ambient-glow glow-indigo" aria-hidden="true"></div>
 
@@ -104,9 +138,12 @@ function Headers() {
           {/* Heading */}
           <h1 className="hero-title">
             <span className="hero-greeting">{t.hero.greeting}</span>
-            <span className="hero-name-group">
-              <span className="name-first">{t.hero.nameFirst}</span>{" "}
-              <span className="name-last text-gradient">{t.hero.nameLast}</span>
+            <span className="hero-name-group" aria-label={`${t.hero.nameFirst} ${t.hero.nameLast}`}>
+              <span className="name-first">{firstName.slice(0, typedNameLength).join("")}</span>{" "}
+              <span className="name-last text-gradient">
+                {lastName.slice(Math.max(0, typedNameLength - firstName.length)).join("")}
+              </span>
+              <span className="name-type-cursor" aria-hidden="true">|</span>
             </span>
           </h1>
 
@@ -229,6 +266,8 @@ function Headers() {
                       src={profile}
                       alt="Ream Khorn"
                       className="avatar-img"
+                      fetchPriority="high"
+                      decoding="async"
                     />
                     <div className="avatar-glass-lens" aria-hidden="true"></div>
                     <div

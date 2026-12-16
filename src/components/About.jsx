@@ -12,166 +12,72 @@ import {
   SiTypescript, SiLaravel, SiMongodb, SiPostgresql, SiTailwindcss, SiDocker as SiDockerBrand,
   SiSequelize, SiNuxtdotjs, SiNextdotjs
 } from "react-icons/si";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Circle, MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
-import L from "leaflet";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../contexts/LanguageContext";
 import profile from "../assets/ream1.png";
-import cambodiaFlag from "../assets/flag-cambodia.svg";
 import cvFile from "../assets/Deep Purple Professional College Student CV Resume.pdf";
 import { BiSolidMessageSquareDetail } from "react-icons/bi";
 
-const defaultMapCenter = [11.5564, 104.9282];
+const LiveLocationMap = lazy(() => import("./LiveLocationMap"));
 
-function MapFlyCenter({ position }) {
-  const map = useMap();
+function DeferredLocationMap() {
+  const containerRef = useRef(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
   useEffect(() => {
-    if (position) {
-      map.flyTo([position.lat, position.lng], position.zoom || 13, {
-        animate: true,
-        duration: 1.4,
-      });
-    }
-  }, [map, position]);
-  return null;
-}
+    const container = containerRef.current;
+    if (!container || shouldLoad) return undefined;
 
-function LiveLocationMap() {
-  const { lang } = useLanguage();
-  const [activeCityIndex, setActiveCityIndex] = useState(0);
-
-  const cambodiaCities = useMemo(
-    () => [
-      {
-        id: "phnom-penh",
-        name: lang === "km" ? "រាជធានីភ្នំពេញ" : "Phnom Penh",
-        tag: lang === "km" ? "ទីតាំងសិក្សា & អភិវឌ្ឍន៍" : "Tech & Education Base",
-        landmark: "Passerelles numériques Cambodia (PNC)",
-        coords: [11.5564, 104.9282],
-        zoom: 13,
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
       },
-      {
-        id: "kampong-thom",
-        name: lang === "km" ? "ខេត្តកំពង់ធំ" : "Kampong Thom",
-        tag: lang === "km" ? "ស្រុកកំណើត" : "Hometown & Roots",
-        landmark: "Born & Raised in Cambodia",
-        coords: [12.7111, 104.8887],
-        zoom: 12,
-      },
-    ],
-    [lang]
-  );
+      { rootMargin: "240px" }
+    );
 
-  const activeCity = cambodiaCities[activeCityIndex];
-
-  // Custom modern radar pulse pin
-  const radarIcon = useMemo(
-    () =>
-      L.divIcon({
-        className: "modern-radar-marker",
-        html: `
-          <div class="radar-pulse-ring"></div>
-          <div class="radar-core-dot"></div>
-        `,
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
-      }),
-    []
-  );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [shouldLoad]);
 
   return (
-    <div className="location-map-wrap">
-      {/* Floating Top Control Bar */}
-      <div className="map-glass-topbar">
-        <div className="map-hq-badge">
-          <span className="live-radar-indicator" aria-hidden="true"></span>
-          <span className="hq-text">
-            {lang === "km" ? "មូលដ្ឋានកម្ពុជា" : "CAMBODIA HQ"} · {activeCity.name}
-          </span>
-        </div>
-
-        {/* City Switcher Tabs */}
-        <div className="map-city-tabs" role="tablist">
-          {cambodiaCities.map((city, idx) => (
-            <button
-              key={city.id}
-              type="button"
-              className={`map-city-pill ${activeCityIndex === idx ? "active" : ""}`}
-              onClick={() => setActiveCityIndex(idx)}
-              role="tab"
-              aria-selected={activeCityIndex === idx}
-            >
-              <span>{city.name}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <MapContainer
-        className="location-map-visual"
-        center={activeCity.coords}
-        zoom={activeCity.zoom}
-        scrollWheelZoom={false}
-        zoomControl={false}
-        attributionControl={false}
-      >
-        <TileLayer
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        />
-        <MapFlyCenter position={{ lat: activeCity.coords[0], lng: activeCity.coords[1], zoom: activeCity.zoom }} />
-
-        {cambodiaCities.map((city) => (
-          <Marker key={city.id} position={city.coords} icon={radarIcon}>
-            <Popup className="custom-glass-popup">
-              <div className="popup-body">
-                <strong>{city.name}</strong>
-                <span>{city.landmark}</span>
-                <small>{city.tag}</small>
-              </div>
-            </Popup>
-          </Marker>
-        ))}
-      </MapContainer>
-
-      {/* Floating Coordinates Bar */}
-      <div className="map-bottom-bar">
-        <div className="map-coords-pill">
-          <FaMapMarkerAlt className="coords-icon" />
-          <span>
-            {activeCity.coords[0].toFixed(4)}° N, {activeCity.coords[1].toFixed(4)}° E · ICT (UTC+7)
-          </span>
-        </div>
-        <div className="map-flag-pill">
-          <img src={cambodiaFlag} alt="Cambodia" className="flag-icon" />
-          <span>Cambodia</span>
-        </div>
-      </div>
+    <div ref={containerRef} className="deferred-map-shell">
+      {shouldLoad ? (
+        <Suspense fallback={<div className="map-loading-placeholder" aria-label="Loading map" />}>
+          <LiveLocationMap />
+        </Suspense>
+      ) : (
+        <div className="map-loading-placeholder" aria-hidden="true" />
+      )}
     </div>
   );
 }
-
-function About() {
-  const { t, lang } = useLanguage();
-  const [cambodiaTime, setCambodiaTime] = useState("");
+function LocalClock() {
+  const [time, setTime] = useState("");
 
   useEffect(() => {
     const updateTime = () => {
-      const now = new Date();
-      setCambodiaTime(
-        now.toLocaleTimeString("en-US", {
-          timeZone: "Asia/Phnom_Penh",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true,
-        })
-      );
+      setTime(new Date().toLocaleTimeString("en-US", {
+        timeZone: "Asia/Phnom_Penh",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true,
+      }));
     };
+
     updateTime();
     const timer = setInterval(updateTime, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  return <span>{time || "Active"}</span>;
+}
+
+function About() {
+  const { t, lang } = useLanguage();
   const [isImageOpen, setIsImageOpen] = useState(false);
 
   useEffect(() => {
@@ -307,6 +213,8 @@ function About() {
                       src={profile}
                       alt="Ream Khorn - Full-Stack Software Engineer"
                       className="portrait-img"
+                      loading="lazy"
+                      decoding="async"
                     />
                     {/* 3D Specular Glass Reflection Layer */}
                     <div className="portrait-specular-glass" aria-hidden="true"></div>
@@ -333,7 +241,7 @@ function About() {
         </div>
 
         <div className="location-card">
-          <LiveLocationMap />
+          <DeferredLocationMap />
           <div className="location-content">
             <div className="location-badge">
               <FaMapMarkerAlt className="loc-badge-icon" />
@@ -367,7 +275,7 @@ function About() {
                     <strong className="loc-metric-value">UTC+7 · Phnom Penh</strong>
                     <span className="live-clock-pill">
                       <span className="clock-pulse-dot" aria-hidden="true"></span>
-                      <span>{cambodiaTime || "Active"}</span>
+                      <LocalClock />
                     </span>
                   </div>
                 </div>

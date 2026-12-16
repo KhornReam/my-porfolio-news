@@ -7,7 +7,6 @@ import {
 } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi2";
 import { useLanguage } from "../contexts/LanguageContext";
-import contactVideo from "../assets/262696.mp4";
 
 function Contact() {
   const { t, lang } = useLanguage();
@@ -372,9 +371,6 @@ function Contact() {
 
   return (
     <section className="contact-section" id="contact">
-      <video className="contact-video" autoPlay muted loop playsInline aria-hidden="true">
-        <source src={contactVideo} type="video/mp4" />
-      </video>
       <div className="contact-video-overlay" aria-hidden="true"></div>
       <div className="contact-grid-overlay" aria-hidden="true"></div>
       <div className="contact-container">

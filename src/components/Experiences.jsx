@@ -288,6 +288,7 @@ function Experiences() {
                             alt={cert.title}
                             className="exp-image cert-preview-image"
                             loading="lazy"
+                            decoding="async"
                           />
                           <div className="exp-image-overlay"></div>
                           <span className="exp-zoom-btn cert-zoom-btn">
@@ -517,6 +518,7 @@ function Experiences() {
                             alt={exp.title}
                             className="exp-image"
                             loading="lazy"
+                            decoding="async"
                           />
                           <div className="exp-image-overlay"></div>
                           <span className="exp-zoom-btn">
