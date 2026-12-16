@@ -1,73 +1,59 @@
-# React + TypeScript + Vite
+# Ream Khorn | Full-Stack Software Engineer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+I’m **Ream Khorn**, a Cambodia-based full-stack developer focused on building useful, responsive web applications. I’m studying full-stack web development at **Passerelles Numériques Cambodia (PNC)** and have completed a four-month software engineering internship with **The Luminix Company**.
 
-Currently, two official plugins are available:
+I enjoy working across the stack—from accessible, polished interfaces to APIs and database-backed features. I’m currently open to full-time software and web development opportunities.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Explore my portfolio:** [my-porfolio-ream-odaw.vercel.app](https://my-porfolio-ream-odaw.vercel.app/)
 
-## React Compiler
+## About me
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Based in:** Phnom Penh, Cambodia
+- **Education:** Full-stack web development training at Passerelles Numériques Cambodia
+- **Experience:** Four-month software engineering internship at The Luminix Company
+- **Currently focused on:** Full-stack application development, backend APIs, and databases
+- **Also interested in:** Cybersecurity and cloud infrastructure
 
-## Expanding the ESLint configuration
+## Technical skills
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Frontend:** React, TypeScript, JavaScript, Vue.js, HTML, CSS, Sass, Bootstrap
+- **Backend:** Node.js, Express.js, PHP, Laravel, REST APIs
+- **Data:** MySQL, PostgreSQL, MongoDB
+- **Tools and workflow:** Git, GitHub, Docker, Vite, Postman, Figma
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Featured projects
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+These projects are part of my learning and development journey. Visit the portfolio for project details and available demos.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Project | What it does | Technologies |
+| --- | --- | --- |
+| [My Journey of PNC](https://jouney-pnc-ream.vercel.app/skills-projects) | Presents my learning journey, coursework, and technical skills. | Next.js, TypeScript, Docker |
+| Student Management System | Supports student records, course enrollment, and academic administration. | Vue.js, Laravel, MySQL, REST API |
+| Achar Booking System | Booking platform with authentication, caching, and an admin dashboard. | Vue.js, Laravel, MySQL, Redis |
+| E-commerce Platform | Product browsing, cart, and checkout experience. | React, Node.js, MongoDB |
+
+## Certifications
+
+My portfolio includes five industry certifications in cybersecurity and cloud infrastructure, including credentials from Qualys, Proofpoint, Palo Alto Networks, Dell, and Check Point.
+
+## Get in touch
+
+- **Email:** [reamkhorn12345@gmail.com](mailto:reamkhorn12345@gmail.com)
+- **LinkedIn:** [linkedin.com/in/ream](https://linkedin.com/in/ream)
+- **GitHub:** [github.com/Ream-dev](https://github.com/Ream-dev)
+- **Portfolio:** [my-porfolio-ream-odaw.vercel.app](https://my-porfolio-ream-odaw.vercel.app/)
+
+## Run this portfolio locally
+
+This project is built with React, TypeScript, and Vite.
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The local development server URL will be shown in the terminal. To create a production build, run:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
 ```
